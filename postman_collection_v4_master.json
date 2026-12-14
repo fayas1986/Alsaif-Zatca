@@ -1,0 +1,625 @@
+{
+  "info": {
+    "_postman_id": "zatcaconnect-master-v4",
+    "name": "ZatcaConnect - Master Suite",
+    "description": "Comprehensive Postman collection for ZatcaConnect API covering ZATCA compliance, Enterprise ERP integration (V1/V2), Admin dashboard management, and Items catalog.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0. Authentication & Security",
+      "item": [
+        {
+          "name": "Dashboard Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"{{adminEmail}}\",\n    \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ZATCA Ping (Sandbox/Simulation/Live)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/zatca/ping/simulation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "zatca",
+                "ping",
+                "simulation"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. Enterprise API V1 (HMAC Protected)",
+      "item": [
+        {
+          "name": "1.1 Submission",
+          "item": [
+            {
+              "name": "Submit Standard Invoice",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-client-id",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"invoiceNumber\": \"INV-B2B-{{invoiceRandomInt}}\",\n    \"uuid\": \"{{webhookGuid}}\",\n    \"invoiceSubtype\": \"Standard\",\n    \"invoiceTypeCode\": \"388\",\n    \"issueDate\": \"{{currentDate}}\",\n    \"issueTime\": \"{{currentTime}}\",\n    \"supplier\": {\n        \"name\": \"ZatcaConnect Solutions\",\n        \"vatNumber\": \"300000000000003\",\n        \"address\": {\n            \"streetName\": \"Prince Sultan St\",\n            \"buildingNumber\": \"2345\",\n            \"cityName\": \"Riyadh\",\n            \"postalZone\": \"12222\",\n            \"countryCode\": \"SA\"\n        }\n    },\n    \"customer\": {\n        \"name\": \"Client LLC\",\n        \"vatNumber\": \"311111111111113\",\n        \"address\": {\n            \"streetName\": \"Main St\",\n            \"buildingNumber\": \"1000\",\n            \"cityName\": \"Jeddah\",\n            \"postalZone\": \"21442\",\n            \"countryCode\": \"SA\"\n        }\n    },\n    \"invoiceLines\": [\n        {\n            \"id\": \"1\",\n            \"itemName\": \"Enterprise Service\",\n            \"quantity\": 1,\n            \"unitPrice\": 100.00,\n            \"taxAmount\": 15.00,\n            \"lineExtensionAmount\": 100.00,\n            \"taxCategory\": { \"id\": \"S\", \"percent\": 15 }\n        }\n    ],\n    \"legalMonetaryTotal\": {\n        \"taxExclusiveAmount\": 100.00,\n        \"taxInclusiveAmount\": 115.00,\n        \"payableAmount\": 115.00\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/invoices/submit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "invoices",
+                    "submit"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Submit Credit Note (381)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-client-id",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"invoiceNumber\": \"CN-B2B-{{invoiceRandomInt}}\",\n    \"uuid\": \"{{webhookGuid}}\",\n    \"invoiceSubtype\": \"Standard\",\n    \"invoiceTypeCode\": \"381\",\n    \"issueDate\": \"{{currentDate}}\",\n    \"issueTime\": \"{{currentTime}}\",\n    \"billingReference\": \"INV-B2B-123\",\n    \"supplier\": {\n        \"name\": \"ZatcaConnect Solutions\",\n        \"vatNumber\": \"300000000000003\"\n    },\n    \"customer\": {\n        \"name\": \"Client LLC\",\n        \"vatNumber\": \"311111111111113\"\n    },\n    \"invoiceLines\": [\n        {\n            \"id\": \"1\",\n            \"itemName\": \"Discount applied\",\n            \"quantity\": 1,\n            \"unitPrice\": 10.00,\n            \"taxAmount\": 1.50,\n            \"lineExtensionAmount\": 10.00,\n            \"taxCategory\": { \"id\": \"S\", \"percent\": 15 }\n        }\n    ],\n    \"legalMonetaryTotal\": {\n        \"taxExclusiveAmount\": 10.00,\n        \"taxInclusiveAmount\": 11.50,\n        \"payableAmount\": 11.50\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/invoices/submit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "invoices",
+                    "submit"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Submit Debit Note (383)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-client-id",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"invoiceNumber\": \"DN-B2B-{{invoiceRandomInt}}\",\n    \"uuid\": \"{{webhookGuid}}\",\n    \"invoiceSubtype\": \"Standard\",\n    \"invoiceTypeCode\": \"383\",\n    \"issueDate\": \"{{currentDate}}\",\n    \"issueTime\": \"{{currentTime}}\",\n    \"billingReference\": \"INV-B2B-123\",\n    \"supplier\": {\n        \"name\": \"ZatcaConnect Solutions\",\n        \"vatNumber\": \"300000000000003\"\n    },\n    \"customer\": {\n        \"name\": \"Client LLC\",\n        \"vatNumber\": \"311111111111113\"\n    },\n    \"invoiceLines\": [\n        {\n            \"id\": \"1\",\n            \"itemName\": \"Additional fee\",\n            \"quantity\": 1,\n            \"unitPrice\": 20.00,\n            \"taxAmount\": 3.00,\n            \"lineExtensionAmount\": 20.00,\n            \"taxCategory\": { \"id\": \"S\", \"percent\": 15 }\n        }\n    ],\n    \"legalMonetaryTotal\": {\n        \"taxExclusiveAmount\": 20.00,\n        \"taxInclusiveAmount\": 23.00,\n        \"payableAmount\": 23.00\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/invoices/submit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "invoices",
+                    "submit"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.2 Status & Observability",
+          "item": [
+            {
+              "name": "Check Job Status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-client-id",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/status/{{lastJobId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "status",
+                    "{{lastJobId}}"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Error Logs",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-client-id",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/status/{{lastJobId}}/failures",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "status",
+                    "{{lastJobId}}",
+                    "failures"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.3 Settings",
+          "item": [
+            {
+              "name": "Register Webhook",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-api-key",
+                    "value": "{{apiKey}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-timestamp",
+                    "value": "{{currentTimestamp}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-nonce",
+                    "value": "{{currentNonce}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "x-signature",
+                    "value": "{{calculatedSignature}}",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"url\": \"https://your-server.com/callback\",\n    \"events\": [\"INVOICE_CLEARED\", \"INVOICE_REJECTED\"]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/erp/webhooks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "erp",
+                    "webhooks"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Admin Dashboard (Role Based)",
+      "item": [
+        {
+          "name": "Companies",
+          "item": [
+            {
+              "name": "List All Companies",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-user-role",
+                    "value": "SUPER_ADMIN"
+                  },
+                  {
+                    "key": "x-user-email",
+                    "value": "{{adminEmail}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/companies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "companies"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Audit Logs",
+          "item": [
+            {
+              "name": "System Audit Logs",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-user-role",
+                    "value": "SUPER_ADMIN"
+                  },
+                  {
+                    "key": "x-user-email",
+                    "value": "{{adminEmail}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/audit-logs?limit=50",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "audit-logs"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "50"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reports",
+          "item": [
+            {
+              "name": "List Templates",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-user-role",
+                    "value": "SUPER_ADMIN"
+                  },
+                  {
+                    "key": "x-user-email",
+                    "value": "{{adminEmail}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reports/templates",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "templates"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Items & Catalog",
+      "item": [
+        {
+          "name": "List Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-user-role",
+                "value": "SUPER_ADMIN"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{adminEmail}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/items?companyId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "companyId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "// Generate single-evaluation static variables to avoid double-evaluation mismatches",
+          "if (pm.request.body && pm.request.body.raw) {",
+          "    const bodyStr = pm.request.body.raw;",
+          "    if (bodyStr.indexOf('webhookGuid') !== -1) {",
+          "        pm.collectionVariables.set('webhookGuid', CryptoJS.lib.WordArray.random(16).toString());",
+          "    }",
+          "    if (bodyStr.indexOf('invoiceUuid') !== -1) {",
+          "        pm.collectionVariables.set('invoiceUuid', CryptoJS.lib.WordArray.random(16).toString());",
+          "    }",
+          "    if (bodyStr.indexOf('invoiceRandomInt') !== -1) {",
+          "        pm.collectionVariables.set('invoiceRandomInt', Math.floor(Math.random() * 1000000).toString());",
+          "    }",
+          "}",
+          "",
+          "const timestamp = new Date().toISOString();",
+          "const nonce = CryptoJS.lib.WordArray.random(16).toString();",
+          "pm.collectionVariables.set('currentTimestamp', timestamp);",
+          "pm.collectionVariables.set('currentNonce', nonce);",
+          "",
+          "const method = pm.request.method.toUpperCase();",
+          "const path = pm.variables.replaceIn(pm.request.url.getPathWithQuery());",
+          "const secretRaw = pm.environment.get('apiKey') || pm.collectionVariables.get('clientSecret') || pm.variables.get('apiKey') || \"\";",
+          "const secret = secretRaw.trim();",
+          "",
+          "function stableStringify(obj) {",
+          "    if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);",
+          "    if (Array.isArray(obj)) return '[' + obj.map(stableStringify).join(',') + ']';",
+          "    const keys = Object.keys(obj).sort();",
+          "    return '{' + keys.map(k => '\"' + k + '\":' + stableStringify(obj[k])).join(',') + '}';",
+          "}",
+          "",
+          "let bodyHash = '';",
+          "if (method !== 'GET' && pm.request.body.raw) {",
+          "    try {",
+          "        const body = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+          "        bodyHash = CryptoJS.SHA256(stableStringify(body)).toString();",
+          "    } catch(e) { bodyHash = ''; }",
+          "}",
+          "",
+          "const dataToSign = timestamp + nonce + method + path + bodyHash;",
+          "const signature = CryptoJS.HmacSHA256(dataToSign, secret).toString();",
+          "pm.collectionVariables.set('calculatedSignature', signature);"
+        ],
+        "type": "text/javascript"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "if (pm.response.code === 202 || pm.response.code === 200) {",
+          "    const jsonData = pm.response.json();",
+          "    if (jsonData.data && jsonData.data.jobId) {",
+          "        pm.collectionVariables.set('lastJobId', jsonData.data.jobId);",
+          "    } else if (jsonData.data && jsonData.data.uuid) {",
+          "        pm.collectionVariables.set('lastJobId', jsonData.data.uuid);",
+          "    } else if (jsonData.jobId) {",
+          "        pm.collectionVariables.set('lastJobId', jsonData.jobId);",
+          "    }",
+          "}"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "apiKey",
+      "value": "sk_sim_zatcaconnect_mock_v1"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@tech-solutions.sa"
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin123"
+    },
+    {
+      "key": "lastJobId",
+      "value": ""
+    }
+  ]
+}

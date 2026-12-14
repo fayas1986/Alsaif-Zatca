@@ -1,0 +1,57 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+server/.env
+.env.*
+
+# Debugging & Scratch
+scratch/
+ZATKSA/
+prisma/seed_mock_data.ts
+*.xml
+*.pem
+server/zatca-sdk/audit_evidence/
+server/zatca-sdk/Configuration/config.json
+server/zatca-sdk/*.xml
+server/zatca-sdk/test_in.xml
+
+# Build and temporary files
+.vite/
+tmp/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Customer-specific / live production exports
+*_ZATCA_Production_*.json
+production_env.json
+postman_environment_live.json
+postman_collection_live.json
+server/public/postman_environment_live.json
+server/public/postman_collection_live.json
+design_draft.md

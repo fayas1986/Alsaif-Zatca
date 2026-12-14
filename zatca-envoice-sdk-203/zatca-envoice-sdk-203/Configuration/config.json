@@ -1,0 +1,11 @@
+{
+  "xsdPath": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Schemas\\xsds\\UBL2.1\\xsd\\maindoc\\UBL-Invoice-2.1.xsd",
+  "enSchematron": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Rules\\schematrons\\CEN-EN16931-UBL.xsl",
+  "zatcaSchematron": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Rules\\schematrons\\Validation_Rules.xsl",
+  "certPath": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Certificates\\cert.pem",
+  "privateKeyPath": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Certificates\\ec-secp256k1-priv-key.pem",
+  "pihPath": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\PIH\\pih.txt",
+  "certPassword": "123456789",
+  "inputPath": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Data\\Input",
+  "usagePathFile": "C:\\Users\\Fayas\\Downloads\\Dev\\KSA-TaxFilling\\zatca-envoice-sdk-203\\zatca-envoice-sdk-203\\Configuration\\usage.txt"
+}
